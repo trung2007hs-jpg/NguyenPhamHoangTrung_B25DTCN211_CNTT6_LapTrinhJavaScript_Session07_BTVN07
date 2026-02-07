@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>b1</title>
+</head>
+<body>
+    <script>
+        let playerIds = [];
+        let playerPositions = [];
+        function getPositionName(positionNumber) {
+            if (positionNumber === 1) return "Thủ môn";
+            if (positionNumber === 2) return "Hậu vệ";
+            if (positionNumber === 3) return "Tiền vệ";
+            if (positionNumber === 4) return "Tiền đạo";
+        }
+        function isUniquePlayerId(id) {
+            for (let i = 0; i < playerIds.length; i++) {
+                if (playerIds[i] === id) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        function printTeamRoster() {
+            console.log("Đội bóng hiện tại (" + playerIds.length + " cầu thủ):");
+            for (let i = 0; i < playerIds.length; i++) {
+                console.log((i + 1) + ". " + playerIds[i] + " - " + playerPositions[i]);
+            }
+        }
+        function findPlayersByPosition(position) {
+            let indexes = [];
+            for (let i = 0; i < playerPositions.length; i++) {
+                if (playerPositions[i] === position) {
+                    indexes.push(i);
+                }
+            }
+            return indexes;
+        }
+        let n;
+        do {
+            n = parseInt(prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng ?"));
+        } while (isNaN(n) || n <= 0);
+        for (let i = 0; i < n; i++) {
+            alert("Nhập cầu thủ " + (i + 1));
+            let id;
+            do {
+                id = prompt("Mã cầu thủ:");
+                if (!isUniquePlayerId(id)) {
+                    alert("Mã cầu thủ đã tồn tại, vui lòng nhập lại!");
+                }
+            } while (!isUniquePlayerId(id));
+            let positionNumber;
+            do {
+                positionNumber = parseInt(prompt("Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):"));
+            } while (positionNumber < 1 || positionNumber > 4);
+            playerIds.push(id);
+            playerPositions.push(getPositionName(positionNumber));
+        }
+        let searchPositionNumber;
+        do {
+            searchPositionNumber = parseInt(prompt(
+                "Nhập vị trí cầu thủ muốn đếm số lượng\n" +
+                "(1: Thủ môn , 2: Hậu vệ , 3: Tiền vệ , 4: Tiền đạo):"));
+        } while (searchPositionNumber < 1 || searchPositionNumber > 4);
+        let searchPositionName = getPositionName(searchPositionNumber);
+        printTeamRoster();
+        let resultIndexes = findPlayersByPosition(searchPositionName);
+        console.log("Số cầu thủ ở vị trí " + searchPositionName + ": " + resultIndexes.length);
+        console.log("Các chỉ số cầu thủ ở vị trí " + searchPositionName + ": " + resultIndexes.join(", "));
+    </script>
+</body>
+</html>

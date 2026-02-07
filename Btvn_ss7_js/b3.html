@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>b3</title>
+</head>
+<body>
+    <script>
+        let players = [];
+        function pushPlayer(id, name, position) {
+            let playerInfo = id + "-" + name + "-" + position;
+            players.push(playerInfo);
+        }
+        function printTeamRoster() {
+            console.log("DANH SÁCH ĐỘI BÓNG:");
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                console.log(
+                    (i + 1) + ". Mã: " + parts[0] +
+                    " | Tên: " + parts[1] +
+                    " | Vị trí: " + parts[2]);
+            }
+        }
+        let n = parseInt(prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng?"));
+        for (let i = 0; i < n; i++) {
+            alert("Nhập cầu thủ " + (i + 1));
+            let id;
+            let trung;
+            do {
+                trung = false;
+                id = prompt("Nhập mã cầu thủ:");
+                for (let j = 0; j < players.length; j++) {
+                    if (players[j].startsWith(id + "-")) {
+                        trung = true;
+                        alert("Mã cầu thủ đã tồn tại, nhập lại!");
+                        break;
+                    }
+                }
+            } while (trung);
+            let name;
+            do {
+                name = prompt("Nhập tên cầu thủ:");
+                if (name === "") {
+                    alert("Tên không được để trống!");
+                }
+            } while (name === "");
+            let position;
+            let choice;
+            do {
+                choice = prompt("Chọn vị trí:\n1. Thủ môn\n2. Hậu vệ\n3. Tiền vệ\n4. Tiền đạo");
+                if (choice === "1") position = "Thủ môn";
+                else if (choice === "2") position = "Hậu vệ";
+                else if (choice === "3") position = "Tiền vệ";
+                else if (choice === "4") position = "Tiền đạo";
+                else alert("Chọn sai, nhập lại!");
+            } while (!position);
+            pushPlayer(id, name, position);
+        }
+        printTeamRoster();
+    </script>
+</body>
+
+</html>
